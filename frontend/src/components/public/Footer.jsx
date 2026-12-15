@@ -92,9 +92,10 @@ export default function Footer({ profile }) {
             to="/login"
             aria-label="Admin login"
             title="Admin login"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-900 hover:text-slate-300"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800/80 bg-slate-900/60 px-2.5 py-1.5 text-slate-400 transition-colors hover:border-cyan-500/40 hover:bg-slate-900 hover:text-slate-200"
           >
-            <Lock className="h-3.5 w-3.5" />
+            <Lock className="h-3.5 w-3.5 text-cyan-400" />
+            <span>Admin Login</span>
           </Link>
         </div>
       </div>

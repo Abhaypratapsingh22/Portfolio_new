@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Download, Menu, Terminal, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Download, Lock, Menu, Terminal, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -69,6 +70,14 @@ export default function Navbar({ profile, onSelectTimelineTab }) {
             </span>
           )}
 
+          <Link
+            to="/login"
+            className="hidden items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-500/40 hover:bg-slate-800/80 hover:text-white sm:inline-flex sm:text-sm"
+          >
+            <Lock className="h-3.5 w-3.5 text-cyan-400" />
+            <span>Admin Login</span>
+          </Link>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -94,6 +103,14 @@ export default function Navbar({ profile, onSelectTimelineTab }) {
                 {item.label}
               </a>
             ))}
+            <Link
+              to="/login"
+              onClick={() => setMobileOpen(false)}
+              className="mt-1 inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-500/40 hover:bg-slate-800/80 hover:text-white sm:hidden"
+            >
+              <Lock className="h-4 w-4 text-cyan-400" />
+              <span>Admin Login</span>
+            </Link>
           </nav>
         </div>
       )}
