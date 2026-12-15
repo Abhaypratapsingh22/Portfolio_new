@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { RefreshCw } from 'lucide-react';
 import Footer from '../components/public/Footer';
 import HeroSection from '../components/public/HeroSection';
@@ -6,13 +6,15 @@ import Navbar from '../components/public/Navbar';
 import PortfolioSkeleton from '../components/public/PortfolioSkeleton';
 import ProjectsShowcase from '../components/public/ProjectsShowcase';
 import SkillsMatrix from '../components/public/SkillsMatrix';
-import TimelineSection from '../components/public/TimelineSection';
+import {
+  EducationSection,
+  ExperienceSection,
+} from '../components/public/TimelineSection';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function PublicPortfolio() {
   const { data, loading, error, refreshPortfolio } = usePortfolio();
   const { profile, projects, timeline, skills } = data;
-  const [timelineTab, setTimelineTab] = useState('experience');
 
   useEffect(() => {
     if (profile?.fullName) {
@@ -35,7 +37,7 @@ export default function PublicPortfolio() {
         <div className="absolute top-1/2 right-0 h-[420px] w-[420px] rounded-full bg-indigo-500/10 blur-[120px]" />
       </div>
 
-      <Navbar profile={profile} onSelectTimelineTab={setTimelineTab} />
+      <Navbar profile={profile} />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
         {error && (
@@ -64,11 +66,11 @@ export default function PublicPortfolio() {
 
         <div className="h-px bg-gradient-to-r from-transparent via-slate-800/80 to-transparent" />
 
-        <TimelineSection
-          timeline={timeline}
-          activeTab={timelineTab}
-          onTabChange={setTimelineTab}
-        />
+        <ExperienceSection timeline={timeline} />
+
+        <div className="h-px bg-gradient-to-r from-transparent via-slate-800/80 to-transparent" />
+
+        <EducationSection timeline={timeline} />
       </main>
 
       <Footer profile={profile} />

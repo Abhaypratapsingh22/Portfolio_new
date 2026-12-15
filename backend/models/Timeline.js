@@ -22,6 +22,11 @@ const timelineSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    percentage: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     startDate: {
       type: Date,
       required: true,
